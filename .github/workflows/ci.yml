@@ -1,0 +1,25 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lune and Luau
+        run: |
+          curl -sSL -o lune.zip https://github.com/lune-org/lune/releases/download/v0.11.1/lune-0.11.1-linux-x86_64.zip
+          unzip -q lune.zip -d "$HOME/bin"
+          curl -sSL -o luau.zip https://github.com/luau-lang/luau/releases/download/0.750/luau-ubuntu.zip
+          unzip -q luau.zip -d "$HOME/bin"
+          chmod +x "$HOME/bin/"*
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+      - name: Type check (strict)
+        run: luau-analyze --mode=strict src/DynLoc.luau
+      - name: Tests
+        run: lune run tests/run
+      - name: Extract from the example
+        run: |
+          lune run tools/extract -- examples --langs pt,es --out out.csv
+          cat out.csv

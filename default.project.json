@@ -1,0 +1,14 @@
+{
+  "name": "dynloc",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "DynLoc": { "$path": "src/DynLoc.luau" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "DynLocClient": { "$path": "src/DynLocClient.client.luau" }
+      }
+    }
+  }
+}

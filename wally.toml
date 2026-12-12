@@ -1,0 +1,11 @@
+[package]
+name = "ghost-cpu-lab/dynloc"
+description = "Translate the text your Roblox scripts build at run time, from the LocalizationTable you already have."
+version = "0.1.0"
+license = "MIT"
+authors = ["Ghost-cpu-lab"]
+realm = "shared"
+registry = "https://github.com/UpliftGames/wally-index"
+include = ["src/DynLoc.luau", "default.project.json", "README.md", "LICENSE"]
+
+[dependencies]
